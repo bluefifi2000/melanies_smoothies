@@ -1,0 +1,51 @@
+# Import python packages
+import streamlit as st
+import os
+
+# Write directly to the app
+st.title(":cup_with_straw: Customize Smoothie!:cup_with_straw:")
+st.write(
+  """Choose your fruits you want in your custom Smoothie!
+  """
+)
+
+# Add Order Name Box
+
+name_on_order = st.text_input("Name on Smoothie: ")
+st.write("The name on your Smoothie is", name_on_order)
+
+
+# This works in Streamlit in Snowflake (SiS) import the session
+from snowflake.snowpark.context import get_active_session
+from snowflake.snowpark.functions import col
+
+session = get_active_session()
+my_dataframe = session.table("smoothies.public.fruit_options").select(col('fruit_name'))
+# st.dataframe(data=my_dataframe, use_container_width=True)
+
+# Create multiselect with limited selection
+ingredients_list = st.multiselect(
+    'Choose up to 5 ingredients:',
+    my_dataframe,  # List of options
+    max_selections=5  # Limit to 5 selections
+)
+
+# Display the selected ingredients convert LIST to String to be inserted into Snow Order table for ingrediant
+if ingredients_list:
+   #  st.write("Selected ingredients:", ingredients_list)
+   #  st.text(f"Selected: {ingredients_list}")
+    ingredients_string=''
+    for fruit_chosen in ingredients_list:
+        ingredients_string+=fruit_chosen+' '
+        
+    # st.write(ingredients_string)
+    # Insert the ingredients info and Order into SNOW Table
+    my_insert_stmt = """ insert into smoothies.public.orders(ingredients,NAME_ON_ORDER)
+                    values ('""" + ingredients_string + """','""" + name_on_order + """')"""
+
+    # st.write(my_insert_stmt)
+    time_to_insert =st.button ('Submit Order')
+
+    if time_to_insert:
+        session.sql(my_insert_stmt).collect()
+        st.success(f"Your Smoothie is ordered, {name_on_order}!", icon="✅")
