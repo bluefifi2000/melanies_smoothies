@@ -40,7 +40,6 @@ session = cnx.session()
 # need to seach via the new created column search on, we use Panda (to be imported)
 my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME'), col('SEARCH_ON'))
 # st.dataframe(data=my_dataframe, use_container_width=True)
-# st.stop()
 
 # my_dataframe = session.table("smoothies.public.fruit_options").select(col('fruit_name'))
 # st.dataframe(data=my_dataframe, use_container_width=True)
@@ -48,8 +47,8 @@ my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT
 # Convert the Snowpark Dataframe to a Pandas Dataframe so we can use the LOC function
 pd_df = my_dataframe.to_pandas()
 st.dataframe(pd_df)
-st.stop()
-
+#  to stopper temporary the app this step
+# st.stop()
 
 # Create multiselect with limited selection
 ingredients_list = st.multiselect(
