@@ -32,8 +32,8 @@ name_on_order = st.text_input("Name on Smoothie: ")
 st.write("The name on your Smoothie is", name_on_order)
 
 # Comments to be removed after testing
-# cnx = st.connection("snowflake")
-# session = cnx.session()
+cnx = st.connection("snowflake")
+session = cnx.session()
 
 my_dataframe = session.table("smoothies.public.fruit_options").select(col('fruit_name'))
 # st.dataframe(data=my_dataframe, use_container_width=True)
