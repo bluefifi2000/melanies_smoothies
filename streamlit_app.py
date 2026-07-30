@@ -1,6 +1,7 @@
 # Import python packages
 import streamlit as st
 import os
+from snowflake.snowpark.functions import col
 
 # Write directly to the app
 st.title(":cup_with_straw: Customize Smoothie!:cup_with_straw:")
@@ -14,13 +15,8 @@ st.write(
 name_on_order = st.text_input("Name on Smoothie: ")
 st.write("The name on your Smoothie is", name_on_order)
 
-
-# This works in Streamlit in Snowflake (SiS) import the session
-# from snowflake.snowpark.context import get_active_session
-from snowflake.snowpark.functions import col
-
 cnx = st.connection("snowflake")
-session = cnx:session()
+session = cnx.session()
 
 my_dataframe = session.table("smoothies.public.fruit_options").select(col('fruit_name'))
 # st.dataframe(data=my_dataframe, use_container_width=True)
