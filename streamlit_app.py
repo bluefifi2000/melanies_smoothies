@@ -53,7 +53,8 @@ st.dataframe(pd_df)
 # Create multiselect with limited selection
 ingredients_list = st.multiselect(
     'Choose up to 5 ingredients:',
-    my_dataframe,  # List of options
+    # my_dataframe,  # List of options / not more available once convert to panda
+    pd_df['FRUIT_NAME'].tolist(),  # Convert to list
     max_selections=5  # Limit to 5 selections
 )
 
@@ -74,7 +75,7 @@ if ingredients_list:
         search_on=pd_df.loc[pd_df['FRUIT_NAME'] == fruit_chosen, 'SEARCH_ON'].iloc[0]
         st.write('The search value for ', fruit_chosen,' is ', search_on, '.')
         st.subheader(fruit_chosen + ' Nutrition Information')
-        smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/" + fruit_chosen)
+        smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/" + search_on)
      #  smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon")
         sf_df = st.dataframe(data=smoothiefroot_response.json(), use_container_width=True)
         
