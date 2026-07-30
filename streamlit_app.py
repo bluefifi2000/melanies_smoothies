@@ -1,6 +1,7 @@
 import streamlit as st
 import traceback
 import os
+import pandas as pd
 from snowflake.snowpark.functions import col
 
 try:
