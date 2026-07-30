@@ -45,6 +45,12 @@ ingredients_list = st.multiselect(
     max_selections=5  # Limit to 5 selections
 )
 
+# New section to display smoothiefroot nutrition information
+import requests
+smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon")
+# st.text(smoothiefroot_response.json())
+sf_df = st.dataframe(data=smoothiefroot_response.json(), use_container_width=True)
+
 # Display the selected ingredients convert LIST to String to be inserted into Snow Order table for ingrediant
 if ingredients_list:
    #  st.write("Selected ingredients:", ingredients_list)
