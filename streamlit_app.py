@@ -45,11 +45,11 @@ ingredients_list = st.multiselect(
     max_selections=5  # Limit to 5 selections
 )
 
-# New section to display smoothiefroot nutrition information
+# New section to display smoothiefroot nutrition information, to know the nutrition info for the chosen fruits, 2 lines coding are moved to the ingrediens_list session
 import requests
-smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon")
+# smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon")
 # st.text(smoothiefroot_response.json())
-sf_df = st.dataframe(data=smoothiefroot_response.json(), use_container_width=True)
+# sf_df = st.dataframe(data=smoothiefroot_response.json(), use_container_width=True)
 
 # Display the selected ingredients convert LIST to String to be inserted into Snow Order table for ingrediant
 if ingredients_list:
@@ -58,6 +58,10 @@ if ingredients_list:
     ingredients_string=''
     for fruit_chosen in ingredients_list:
         ingredients_string+=fruit_chosen+' '
+        st.subheader(fruit_chosen + ' Nutrition Information')
+        smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/" + fruit_chosen)
+     #  smoothiefroot_response = requests.get("https://my.smoothiefroot.com/api/fruit/watermelon")
+        sf_df = st.dataframe(data=smoothiefroot_response.json(), use_container_width=True)
         
     # st.write(ingredients_string)
     # Insert the ingredients info and Order into SNOW Table
